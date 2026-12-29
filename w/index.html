@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A workout for you · GD Health</title>
+<meta property="og:title" content="A workout for you on GD Health">
+<meta property="og:description" content="Tap to open it in GD Health and start in one tap.">
+<style>
+  :root { --bg:#14161A; --card:#1D2026; --text:#F9F2E8; --sub:#A9A39A; --gold:#E2A75B; --line:#2B2F36; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#F9F2E8; --card:#FFFFFF; --text:#1B1C1F; --sub:#6E6A64; --line:#E8DFD3; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"IBM Plex Sans Arabic",sans-serif; }
+  main { max-width:440px; margin:0 auto; padding:28px 20px 40px; }
+  .brand { font-weight:800; letter-spacing:.06em; color:var(--gold); font-size:14px; }
+  .from { color:var(--gold); font-weight:700; margin:26px 0 2px; font-size:14px; }
+  h1 { font-size:28px; line-height:1.15; margin:4px 0 6px; letter-spacing:-.02em; }
+  .meta { color:var(--sub); margin:0 0 18px; }
+  .btn { display:block; width:100%; text-align:center; border:0; border-radius:18px;
+    padding:16px; font-family:inherit; font-size:17px; font-weight:700; line-height:1; text-decoration:none; cursor:pointer; }
+  .primary { background:var(--gold); color:#14161A; }
+  .ghost { background:transparent; color:var(--text); border:1.5px solid var(--line); margin-top:10px; }
+  ul { list-style:none; padding:0; margin:22px 0 0; }
+  li { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:8px; }
+  li b { display:block; font-size:15.5px; }
+  li span { color:var(--sub); font-size:13.5px; }
+  .note { color:var(--sub); font-size:13.5px; margin-top:18px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">GD HEALTH</div>
+  <div id="ok" class="hide">
+    <p class="from" id="from"></p>
+    <h1 id="name"></h1>
+    <p class="meta" id="meta"></p>
+    <a class="btn primary" id="open" href="#">Open in GD Health</a>
+    <a class="btn ghost" id="get" href="#">Get GD Health</a>
+    <ul id="list"></ul>
+    <p class="note">No app yet? Install GD Health, then tap this link again.</p>
+  </div>
+  <div id="bad" class="hide">
+    <h1>This workout link doesn't work</h1>
+    <p class="meta">It may have been cut short. Ask your friend to send it again.</p>
+  </div>
+</main>
+<script>
+(function () {
+  // The workout travels in the part after #, which is never sent to a server.
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.gdhealth.app';
+  var APPSTORE = 'https://apps.apple.com/app/id6849537372';
+  var d = (location.hash.match(/[#&]d=([A-Za-z0-9_\-]+)/) || [])[1];
+  var w = null;
+  try {
+    var b = d.replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) b += '=';
+    var bytes = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+    w = JSON.parse(new TextDecoder().decode(bytes));
+    if (!w || w.v !== 1 || !Array.isArray(w.x) || !w.x.length) w = null;
+  } catch (e) { w = null; }
+  if (!w) { document.getElementById('bad').className = ''; return; }
+
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var app = 'gdhealth://open/w?d=' + d;
+  var open = document.getElementById('open');
+  open.href = android
+    ? 'intent://open/w?d=' + d + '#Intent;scheme=gdhealth;package=com.gdhealth.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
+    : app;
+  document.getElementById('get').href = ios ? APPSTORE : PLAY;
+
+  function text(id, t) { document.getElementById(id).textContent = t; }
+  if (typeof w.f === 'string' && w.f) text('from', w.f.slice(0, 30) + ' sent you a workout');
+  text('name', String(w.n || 'Shared workout').slice(0, 60));
+  var sets = 0, secs = 0;
+  var list = document.getElementById('list');
+  w.x.slice(0, 30).forEach(function (r) {
+    var s = +r[6] || 3, timed = r[4] === 'time', rest = +r[9] || 0, warm = +r[10] || 0;
+    sets += s;
+    secs += (s + warm) * ((timed ? (+r[8] || 40) : 40) + rest);
+    var li = document.createElement('li');
+    var b = document.createElement('b'); b.textContent = String(r[1] || '').slice(0, 80);
+    var sp = document.createElement('span');
+    sp.textContent = s + ' × ' + (timed ? (+r[8] || 30) + 's' : (+r[7] || 10)) +
+      (warm ? ' + ' + warm + ' warm-up' : '') + ' · rest ' + rest + 's';
+    li.appendChild(b); li.appendChild(sp); list.appendChild(li);
+  });
+  text('meta', w.x.length + ' exercises · ' + sets + ' sets · about ' + Math.max(1, Math.round(secs / 60)) + ' min');
+  document.getElementById('ok').className = '';
+})();
+</script>
+</body>
+</html>
