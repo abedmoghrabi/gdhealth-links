@@ -3,7 +3,7 @@
 Source of the public page behind "Send to a friend" links
 (`kWorkoutShareWebBase` in `lib/domain/workout_share.dart`).
 
-Hosted from the public repo `abedmoghrabi/gdhealth-links` with GitHub Pages
+Hosted on GitHub Pages and on a Render static site (render.yaml).
 (deploy from branch `main`, folder `/`), so links look like
 `https://abedmoghrabi.github.io/gdhealth-links/w/#d=<payload>`.
 

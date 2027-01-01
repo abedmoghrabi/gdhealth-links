@@ -4,56 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F1D1B">
 <title>A workout for you · GD Health</title>
 <meta property="og:title" content="A workout for you on GD Health">
-<meta property="og:description" content="Tap to open it in GD Health and start in one tap.">
+<meta property="og:description" content="Open it in GD Health and start in one tap.">
+<meta property="og:image" content="../assets/og.png">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <style>
-  :root { --bg:#14161A; --card:#1D2026; --text:#F9F2E8; --sub:#A9A39A; --gold:#E2A75B; --line:#2B2F36; }
-  @media (prefers-color-scheme: light) {
-    :root { --bg:#F9F2E8; --card:#FFFFFF; --text:#1B1C1F; --sub:#6E6A64; --line:#E8DFD3; }
+  @font-face { font-family: Jakarta; src: url(../assets/PlusJakartaSans_500Medium.ttf); font-weight: 500; font-display: swap; }
+  @font-face { font-family: Jakarta; src: url(../assets/PlusJakartaSans_700Bold.ttf); font-weight: 700; font-display: swap; }
+  @font-face { font-family: Jakarta; src: url(../assets/PlusJakartaSans_800ExtraBold.ttf); font-weight: 800; font-display: swap; }
+  @font-face { font-family: PlexArabic; src: url(../assets/IBMPlexSansArabic_500Medium.ttf); font-weight: 500; font-display: swap; }
+  @font-face { font-family: PlexArabic; src: url(../assets/IBMPlexSansArabic_700Bold.ttf); font-weight: 700 800; font-display: swap; }
+
+  :root {
+    --bg: #1F1D1B; --bg2: #171614; --card: #2A2826; --card2: #312E2B; --line: #433F3B;
+    --text: #F1ECE6; --sub: #CCC5BC; --faint: #9C948A;
+    --gold: #CF9A5E; --gold2: #E9C08A; --deep: #A3743F; --on: #1F150B; --soft: #3D3328;
   }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"IBM Plex Sans Arabic",sans-serif; }
-  main { max-width:440px; margin:0 auto; padding:28px 20px 40px; }
-  .brand { font-weight:800; letter-spacing:.06em; color:var(--gold); font-size:14px; }
-  .from { color:var(--gold); font-weight:700; margin:26px 0 2px; font-size:14px; }
-  h1 { font-size:28px; line-height:1.15; margin:4px 0 6px; letter-spacing:-.02em; }
-  .meta { color:var(--sub); margin:0 0 18px; }
-  .btn { display:block; width:100%; text-align:center; border:0; border-radius:18px;
-    padding:16px; font-family:inherit; font-size:17px; font-weight:700; line-height:1; text-decoration:none; cursor:pointer; }
-  .primary { background:var(--gold); color:#14161A; }
-  .ghost { background:transparent; color:var(--text); border:1.5px solid var(--line); margin-top:10px; }
-  ul { list-style:none; padding:0; margin:22px 0 0; }
-  li { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:8px; }
-  li b { display:block; font-size:15.5px; }
-  li span { color:var(--sub); font-size:13.5px; }
-  .note { color:var(--sub); font-size:13.5px; margin-top:18px; }
-  .hide { display:none; }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #FAF5EC; --bg2: #F3EADB; --card: #FFFDF8; --card2: #FBF4E8; --line: #E6D8C1;
+      --text: #2E1F14; --sub: #6E5946; --faint: #9A8672;
+      --gold: #A2601D; --gold2: #C98A45; --deep: #8A4F15; --on: #FFFFFF; --soft: #F3E2C9;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--text); background: var(--bg);
+    font: 500 16px/1.45 Jakarta, PlexArabic, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: -20vh -30vw auto; height: 70vh; z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 38%, transparent), transparent 72%);
+    filter: blur(10px); animation: glow 9s ease-in-out infinite alternate;
+  }
+  @keyframes glow { from { transform: translate(-6%, 0) scale(1); } to { transform: translate(8%, 4%) scale(1.12); } }
+  main { max-width: 460px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 20px 150px; }
+
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .top b { font-weight: 800; letter-spacing: .08em; font-size: 13px; color: var(--gold2); }
+
+  .hero {
+    margin-top: 26px; padding: 22px 20px 20px; border-radius: 28px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, var(--card2), var(--card));
+    border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,.55);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 30%, transparent), transparent 70%);
+  }
+  .who { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--gold2);
+    background: var(--soft); padding: 6px 12px 6px 6px; border-radius: 999px; }
+  .who i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal;
+    background: var(--gold); color: var(--on); font-size: 12px; font-weight: 800; }
+  h1 { font-size: 34px; line-height: 1.08; margin: 14px 0 0; font-weight: 800; letter-spacing: -.025em; word-break: break-word; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .stat { background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid var(--line);
+    border-radius: 18px; padding: 11px 12px; }
+  .stat b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .stat span { color: var(--faint); font-size: 12.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip { font-size: 12.5px; font-weight: 700; color: var(--sub); background: var(--bg2); border: 1px solid var(--line);
+    padding: 5px 10px; border-radius: 999px; }
+
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 28px 4px 10px; font-weight: 800; }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  li { display: flex; align-items: center; gap: 14px; padding: 13px 14px; margin-bottom: 8px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--line); opacity: 0; transform: translateY(10px);
+    animation: up .45s cubic-bezier(.2,.8,.2,1) forwards; }
+  li .n { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--soft); color: var(--gold2); font-weight: 800; font-size: 15px; }
+  li .t { min-width: 0; flex: 1; }
+  li b { display: block; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  li span { color: var(--sub); font-size: 13.5px; }
+  li.ss { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+  li .tag { flex: none; font-size: 11px; font-weight: 800; color: var(--gold2); border: 1px solid currentColor; padding: 3px 7px; border-radius: 8px; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .hero, .top { animation: up .5s cubic-bezier(.2,.8,.2,1) both; }
+
+  .note { color: var(--faint); font-size: 13px; text-align: center; margin: 18px 10px 0; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 20px max(16px, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 62%, transparent); }
+  .bar div { max-width: 460px; margin: 0 auto; display: grid; gap: 8px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: 0; border-radius: 20px;
+    padding: 17px; font: 800 17px/1 Jakarta, PlexArabic, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+  .go { color: var(--on); background: linear-gradient(135deg, var(--gold2), var(--gold) 55%, var(--deep));
+    box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--gold) 80%, transparent); }
+  .go:active { transform: scale(.98); }
+  .go svg { width: 18px; height: 18px; }
+  .get { color: var(--sub); background: transparent; font-weight: 700; font-size: 14.5px; padding: 8px; }
+
+  .bad { text-align: center; margin-top: 18vh; }
+  .bad .ic { width: 72px; height: 72px; border-radius: 24px; margin: 0 auto 18px; display: grid; place-items: center; background: var(--soft); color: var(--gold2); font-size: 34px; }
+  .bad h1 { font-size: 26px; }
+  .bad p { color: var(--sub); }
+  .hide { display: none !important; }
+  [dir=rtl] li .n { font-family: PlexArabic, Jakarta, sans-serif; }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; opacity: 1 !important; transform: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">GD HEALTH</div>
-  <div id="ok" class="hide">
-    <p class="from" id="from"></p>
-    <h1 id="name"></h1>
-    <p class="meta" id="meta"></p>
-    <a class="btn primary" id="open" href="#">Open in GD Health</a>
-    <a class="btn ghost" id="get" href="#">Get GD Health</a>
-    <ul id="list"></ul>
-    <p class="note">No app yet? Install GD Health, then tap this link again.</p>
-  </div>
-  <div id="bad" class="hide">
-    <h1>This workout link doesn't work</h1>
-    <p class="meta">It may have been cut short. Ask your friend to send it again.</p>
-  </div>
+  <div class="top"><img src="../assets/icon-192.png" alt=""><b>GD HEALTH</b></div>
+
+  <section id="ok" class="hide">
+    <div class="hero">
+      <span class="who" id="who"><i id="initial"></i><span id="from"></span></span>
+      <h1 id="name"></h1>
+      <div class="stats">
+        <div class="stat"><b id="sEx"></b><span data-t="exercises">exercises</span></div>
+        <div class="stat"><b id="sSets"></b><span data-t="sets">sets</span></div>
+        <div class="stat"><b id="sMin"></b><span data-t="min">min</span></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <h2 data-t="inside">What's inside</h2>
+    <ol id="list"></ol>
+    <p class="note" data-t="weights">Weights start from your own history, not your friend's.</p>
+  </section>
+
+  <section id="bad" class="bad hide">
+    <div class="ic">⤫</div>
+    <h1 data-t="badTitle">This workout link doesn't work</h1>
+    <p data-t="badText">It may have been cut short. Ask your friend to send it again.</p>
+  </section>
 </main>
+
+<div class="bar hide" id="bar"><div>
+  <a class="btn go" id="open" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg><span data-t="open">Start in GD Health</span></a>
+  <a class="btn get" id="get" href="#" data-t="get">Don't have the app? Get GD Health</a>
+</div></div>
+
 <script>
 (function () {
   // The workout travels in the part after #, which is never sent to a server.
   var PLAY = 'https://play.google.com/store/apps/details?id=com.gdhealth.app';
   var APPSTORE = 'https://apps.apple.com/app/id6849537372';
+  var ar = /^ar/i.test(navigator.language || '');
+  var T = ar ? {
+    exercises: 'تمارين', sets: 'مجموعات', min: 'دقيقة', inside: 'محتوى التمرين',
+    weights: 'الأوزان تبدأ من سجلك أنت، لا من سجل صديقك.', open: 'ابدأ في GD Health',
+    get: 'ليس لديك التطبيق؟ حمّل GD Health', badTitle: 'رابط التمرين هذا لا يعمل',
+    badText: 'ربما قُطع جزء منه. اطلب من صديقك إرساله مرة أخرى.', sent: 'أرسل لك {} تمريناً',
+    friend: 'صديق أرسل لك تمريناً', rest: 'راحة', warm: 'إحماء', ss: 'سوبرست'
+  } : {
+    sent: '{} sent you a workout', friend: 'A friend sent you a workout', rest: 'rest', warm: 'warm-up', ss: 'SUPERSET'
+  };
+  if (ar) {
+    document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var k = el.getAttribute('data-t'); if (T[k]) el.textContent = T[k];
+    });
+  }
+  var MUSCLE = { chest: ['Chest','الصدر'], back: ['Back','الظهر'], shoulders: ['Shoulders','الأكتاف'], legs: ['Legs','الأرجل'],
+    quads: ['Legs','الأرجل'], hamstrings: ['Legs','الأرجل'], glutes: ['Glutes','المؤخرة'], calves: ['Calves','السمانة'],
+    biceps: ['Biceps','البايسبس'], triceps: ['Triceps','الترايسبس'], arms: ['Arms','الذراعين'], core: ['Core','البطن'],
+    abs: ['Core','البطن'], full_body: ['Full body','الجسم كامل'], cardio: ['Cardio','كارديو'] };
+
   var d = (location.hash.match(/[#&]d=([A-Za-z0-9_\-]+)/) || [])[1];
   var w = null;
   try {
@@ -63,36 +177,51 @@
     w = JSON.parse(new TextDecoder().decode(bytes));
     if (!w || w.v !== 1 || !Array.isArray(w.x) || !w.x.length) w = null;
   } catch (e) { w = null; }
-  if (!w) { document.getElementById('bad').className = ''; return; }
+  if (!w) { document.getElementById('bad').classList.remove('hide'); return; }
 
   var ua = navigator.userAgent;
   var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
-  var app = 'gdhealth://open/w?d=' + d;
-  var open = document.getElementById('open');
-  open.href = android
+  document.getElementById('open').href = android
     ? 'intent://open/w?d=' + d + '#Intent;scheme=gdhealth;package=com.gdhealth.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
-    : app;
+    : 'gdhealth://open/w?d=' + d;
   document.getElementById('get').href = ios ? APPSTORE : PLAY;
 
-  function text(id, t) { document.getElementById(id).textContent = t; }
-  if (typeof w.f === 'string' && w.f) text('from', w.f.slice(0, 30) + ' sent you a workout');
-  text('name', String(w.n || 'Shared workout').slice(0, 60));
-  var sets = 0, secs = 0;
+  function set(id, t) { document.getElementById(id).textContent = t; }
+  var from = typeof w.f === 'string' ? w.f.trim().slice(0, 30) : '';
+  set('from', from ? T.sent.replace('{}', from) : T.friend);
+  set('initial', from ? from.charAt(0).toUpperCase() : '★');
+  set('name', String(w.n || 'Shared workout').slice(0, 60));
+  document.title = String(w.n || 'Workout').slice(0, 60) + ' · GD Health';
+
+  var sets = 0, secs = 0, muscles = [];
   var list = document.getElementById('list');
-  w.x.slice(0, 30).forEach(function (r) {
-    var s = +r[6] || 3, timed = r[4] === 'time', rest = +r[9] || 0, warm = +r[10] || 0;
+  var rows = w.x.slice(0, 30);
+  rows.forEach(function (r, i) {
+    var s = Math.min(20, Math.max(1, +r[6] || 3)), timed = r[4] === 'time';
+    var rest = Math.max(0, +r[9] || 0), warm = Math.max(0, +r[10] || 0), group = r[11];
     sets += s;
     secs += (s + warm) * ((timed ? (+r[8] || 40) : 40) + rest);
-    var li = document.createElement('li');
-    var b = document.createElement('b'); b.textContent = String(r[1] || '').slice(0, 80);
+    var m = MUSCLE[r[2]]; if (m && muscles.indexOf(m[ar ? 1 : 0]) < 0) muscles.push(m[ar ? 1 : 0]);
+    var inSs = group != null && ((rows[i - 1] && rows[i - 1][11] === group) || (rows[i + 1] && rows[i + 1][11] === group));
+    var restTxt = rest >= 60 ? (Math.floor(rest / 60) + 'm' + (rest % 60 ? ' ' + rest % 60 + 's' : '')) : rest + 's';
+    var li = document.createElement('li'); if (inSs) li.className = 'ss';
+    li.style.animationDelay = (120 + i * 60) + 'ms';
+    var n = document.createElement('div'); n.className = 'n'; n.textContent = i + 1;
+    var t = document.createElement('div'); t.className = 't';
+    var nm = document.createElement('b'); nm.textContent = String(r[1] || '').slice(0, 80);
     var sp = document.createElement('span');
     sp.textContent = s + ' × ' + (timed ? (+r[8] || 30) + 's' : (+r[7] || 10)) +
-      (warm ? ' + ' + warm + ' warm-up' : '') + ' · rest ' + rest + 's';
-    li.appendChild(b); li.appendChild(sp); list.appendChild(li);
+      (warm ? ' + ' + warm + ' ' + T.warm : '') + '  ·  ' + T.rest + ' ' + restTxt;
+    t.appendChild(nm); t.appendChild(sp); li.appendChild(n); li.appendChild(t);
+    if (inSs) { var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = T.ss; li.appendChild(tag); }
+    list.appendChild(li);
   });
-  text('meta', w.x.length + ' exercises · ' + sets + ' sets · about ' + Math.max(1, Math.round(secs / 60)) + ' min');
-  document.getElementById('ok').className = '';
+  set('sEx', rows.length); set('sSets', sets); set('sMin', Math.max(1, Math.round(secs / 60)));
+  var chips = document.getElementById('chips');
+  muscles.slice(0, 5).forEach(function (m) { var c = document.createElement('span'); c.className = 'chip'; c.textContent = m; chips.appendChild(c); });
+  document.getElementById('ok').classList.remove('hide');
+  document.getElementById('bar').classList.remove('hide');
 })();
 </script>
 </body>

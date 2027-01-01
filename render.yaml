@@ -1,0 +1,13 @@
+# Render static site for GD Health workout links (free plan).
+services:
+  - type: web
+    name: gdhealth
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
